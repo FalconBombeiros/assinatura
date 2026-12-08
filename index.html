@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Falcon Bombeiros - Assinatura</title>
+
+<style>
+body {
+  background: #f2f2f2;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px;
+}
+.caixa {
+  background: white;
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 30px;
+  border-radius: 12px;
+}
+h1 {
+  color: #b90000;
+}
+button {
+  background: #b90000;
+  color: white;
+  border: none;
+  padding: 18px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="caixa">
+  <h1>FALCON BOMBEIROS</h1>
+  <h2>Portal de Assinaturas</h2>
+  <p>Acesse seu formulário para realizar a assinatura eletrônica.</p>
+
+  <button id="abrir" onclick="abrirFormulario()">
+    ACESSAR ASSINATURA
+  </button>
+
+  <p id="status"></p>
+</div>
+
+<script>
+function abrirFormulario() {
+  const token = new URLSearchParams(
+    window.location.search
+  ).get("t");
+
+  if (!token) {
+    document.getElementById("status").textContent =
+      "Link inválido. Solicite um novo link à Falcon.";
+    return;
+  }
+
+  const base = "https://script.google.com/macros/s/AKfycbw9MivE70g6zrm8VM0EIfGKordwjjGQf_GMAKNgtOa4CR4ZRFU0Q3DBVXMI9zIi-ptX/exec";
+
+  window.location.href =
+    base + "?t=" + encodeURIComponent(token);
+}
+</script>
+
+</body>
+</html>
